@@ -2,7 +2,7 @@ import { EventEmitter } from 'events';
 
 import type { Cache, logger as Logger } from '@ayako/utility';
 import { API as DiscordAPI, GatewayAPI } from '@discordjs/core';
-import { REST } from '@discordjs/rest';
+import type { REST } from '@discordjs/rest';
 
 import ApplicationCommandsAPI from './APITypes/ApplicationCommandsAPI.js';
 import ApplicationsAPI from './APITypes/ApplicationsAPI.js';
@@ -22,6 +22,7 @@ import ThreadsAPI from './APITypes/ThreadsAPI.js';
 import UsersAPI from './APITypes/UsersAPI.js';
 import VoiceAPI from './APITypes/VoiceAPI.js';
 import WebhooksAPI from './APITypes/WebhooksAPI.js';
+import { restFor } from './APITypes/restFor.js';
 
 export default class API extends EventEmitter {
  logger: typeof Logger;
@@ -56,9 +57,7 @@ export default class API extends EventEmitter {
   this.logger = logger;
   this.cache = cache;
 
-  this.rest = new REST({
-   api: `http://${process.argv.includes('--local') ? 'localhost' : 'nirn'}:8080/api`,
-  }).setToken(token.includes('Bot ') ? token.replace('Bot ', '') : token);
+  this.rest = restFor(token);
   this.api = new DiscordAPI(this.rest);
   this.botId = new Buffer(token.replace('Bot ', '').split('.')[0], 'base64').toString();
   this.hydrator = new PermissionHydrator(cache, this.rest);

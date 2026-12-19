@@ -78,6 +78,23 @@ export default class WebhooksAPI extends API {
    );
  }
 
+ executeWait(
+  id: Snowflake,
+  token: string,
+  body: Parameters<DiscordWebhooksAPI['execute']>[2],
+  { origin, reason }: { origin: string; reason: string },
+ ) {
+  return this.base
+   .execute(id, token, { ...body, wait: true })
+   .catch((err) =>
+    this.createError(
+     { webhookId: id },
+     { action: 'execute webhook', detail: origin, debug: -1, message: reason },
+     { errorMessage: err.message, error: err },
+    ),
+   );
+ }
+
  executeSlack(
   id: Snowflake,
   token: string,

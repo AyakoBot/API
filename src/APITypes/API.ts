@@ -3,11 +3,12 @@ import { inspect } from 'util';
 
 import { type logger as Logger, getBotIdFromToken } from '@ayako/utility';
 import { PermissionFlagsBits } from '@discordjs/core';
-import { REST } from '@discordjs/rest';
+import type { REST } from '@discordjs/rest';
 
 import type { Options, RequestHandlerErrorType } from '../types/index.js';
 
 import RequestHandlerError from './RequestHandlerError.js';
+import { restFor } from './restFor.js';
 
 export default abstract class API extends EventEmitter {
  rest: REST;
@@ -17,10 +18,7 @@ export default abstract class API extends EventEmitter {
 
  constructor(token: string, logger: typeof Logger, guildId: string) {
   super();
-  this.rest = new REST({
-   api: `http://${process.argv.includes('--local') ? 'localhost' : 'nirn'}:8080/api`,
-  });
-  this.rest.setToken(token);
+  this.rest = restFor(token);
   this.appId = getBotIdFromToken(token);
   this.logger = logger;
   this.guildId = guildId;

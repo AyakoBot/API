@@ -221,7 +221,6 @@ export default class GuildPermissionsUtility {
    body?.nick !== undefined ||
    body?.mute !== undefined ||
    body?.deaf !== undefined ||
-   body?.channel_id !== undefined ||
    body?.communication_disabled_until !== undefined;
 
   if (targetsMember) {
