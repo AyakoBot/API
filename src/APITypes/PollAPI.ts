@@ -1,6 +1,8 @@
 import { type Cache, type logger as Logger } from '@ayako/utility';
 import { PollAPI as DiscordPollAPI, PermissionFlagsBits, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 import PermissionHydrator from './PermissionHydrator.js';
 
@@ -27,7 +29,14 @@ export default class PollAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ViewChannel)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'get answer voters', detail: origin, debug: 1, message: reason },
+    {
+     action: 'get answer voters',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ViewChannel',
+    },
     { errorMessage: 'Missing ViewChannel permission', error: new Error() },
    );
   }
@@ -35,7 +44,14 @@ export default class PollAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ReadMessageHistory)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'get answer voters', detail: origin, debug: 2, message: reason },
+    {
+     action: 'get answer voters',
+     detail: origin,
+     debug: 2,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ReadMessageHistory',
+    },
     { errorMessage: 'Missing ReadMessageHistory permission', error: new Error() },
    );
   }
@@ -45,7 +61,13 @@ export default class PollAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId },
-     { action: 'get answer voters', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get answer voters',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -61,7 +83,14 @@ export default class PollAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ManageMessages)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'expire poll', detail: origin, debug: 1, message: reason },
+    {
+     action: 'expire poll',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ManageMessages',
+    },
     { errorMessage: 'Missing ManageMessages permission', error: new Error() },
    );
   }
@@ -71,7 +100,13 @@ export default class PollAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId },
-     { action: 'expire poll', detail: origin, debug: -1, message: reason },
+     {
+      action: 'expire poll',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

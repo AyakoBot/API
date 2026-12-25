@@ -1,6 +1,8 @@
 import { type Cache, type logger as Logger } from '@ayako/utility';
 import { InvitesAPI as DiscordInvitesAPI, PermissionFlagsBits } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 import PermissionHydrator from './PermissionHydrator.js';
 
@@ -31,7 +33,13 @@ export default class InvitesAPI extends API {
    .catch((err) =>
     this.createError(
      { inviteCode: code },
-     { action: 'get invite', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get invite',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -48,7 +56,14 @@ export default class InvitesAPI extends API {
    if (!API.hasPerm(perms, PermissionFlagsBits.ManageChannels)) {
     return this.createError(
      { inviteCode: code },
-     { action: 'delete invite', detail: origin, debug: 1, message: reason },
+     {
+      action: 'delete invite',
+      detail: origin,
+      debug: 1,
+      message: reason,
+      kind: RequestHandlerErrorKind.MissingPermission,
+      permission: 'ManageChannels',
+     },
      { errorMessage: 'Missing ManageChannels permission', error: new Error() },
     );
    }
@@ -58,7 +73,14 @@ export default class InvitesAPI extends API {
    if (!API.hasPerm(perms, PermissionFlagsBits.ManageGuild)) {
     return this.createError(
      { inviteCode: code },
-     { action: 'delete invite', detail: origin, debug: 1, message: reason },
+     {
+      action: 'delete invite',
+      detail: origin,
+      debug: 1,
+      message: reason,
+      kind: RequestHandlerErrorKind.MissingPermission,
+      permission: 'ManageGuild',
+     },
      { errorMessage: 'Missing ManageGuild permission', error: new Error() },
     );
    }
@@ -69,7 +91,13 @@ export default class InvitesAPI extends API {
    .catch((err) =>
     this.createError(
      { inviteCode: code },
-     { action: 'delete invite', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete invite',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

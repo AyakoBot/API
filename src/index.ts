@@ -5,4 +5,5 @@ export {
  HierarchyVerdict,
  INDETERMINATE_PERMS,
 } from './APITypes/PermissionHydrator.js';
+export { deletedByUs, rememberDelete } from './ownDeletes.js';
 export * from './types/index.js';

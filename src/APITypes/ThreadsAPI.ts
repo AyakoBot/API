@@ -5,6 +5,8 @@ import {
  type Snowflake,
 } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 import PermissionHydrator from './PermissionHydrator.js';
 
@@ -27,7 +29,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'join thread', detail: origin, debug: -1, message: reason },
+     {
+      action: 'join thread',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -43,7 +51,14 @@ export default class ThreadsAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.SendMessagesInThreads)) {
    return this.createError(
     { guildId: this.guildId, channelId: threadId },
-    { action: 'add thread member', detail: origin, debug: 1, message: reason },
+    {
+     action: 'add thread member',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'SendMessagesInThreads',
+    },
     { errorMessage: 'Missing SendMessagesInThreads permission', error: new Error() },
    );
   }
@@ -53,7 +68,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'add thread member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'add thread member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -65,7 +86,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'leave thread', detail: origin, debug: -1, message: reason },
+     {
+      action: 'leave thread',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -81,7 +108,14 @@ export default class ThreadsAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ManageThreads)) {
    return this.createError(
     { guildId: this.guildId, channelId: threadId },
-    { action: 'remove thread member', detail: origin, debug: 1, message: reason },
+    {
+     action: 'remove thread member',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ManageThreads',
+    },
     { errorMessage: 'Missing ManageThreads permission', error: new Error() },
    );
   }
@@ -91,7 +125,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'remove thread member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'remove thread member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -111,7 +151,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'get thread member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get thread member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -130,7 +176,13 @@ export default class ThreadsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: threadId },
-     { action: 'get all thread members', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get all thread members',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

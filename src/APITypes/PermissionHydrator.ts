@@ -3,11 +3,13 @@ import {
  ChannelType,
  ChannelsAPI as DiscordChannelsAPI,
  GuildsAPI as DiscordGuildsAPI,
+ type APIChannel,
  type APIRole,
  type APIThreadChannel,
  type Snowflake,
 } from '@discordjs/core';
-import type { REST } from '@discordjs/rest';
+import { DiscordAPIError, type REST } from '@discordjs/rest';
+import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 
 export const INDETERMINATE_PERMS = ~0n;
 
@@ -22,6 +24,25 @@ const threadTypes = [
  ChannelType.PublicThread,
  ChannelType.PrivateThread,
 ];
+
+type CachedChannel = NonNullable<Awaited<ReturnType<Cache['channels']['get']>>>;
+type CachedThread = NonNullable<Awaited<ReturnType<Cache['threads']['get']>>>;
+
+const deletedTtl = 2592000;
+const deletedKey = (channelId: Snowflake) => `deleted-channels:${channelId}`;
+
+export const isUnknownChannel = (error: unknown): error is DiscordAPIError =>
+ error instanceof DiscordAPIError && error.code === RESTJSONErrorCodes.UnknownChannel;
+
+export const unknownChannel = (channelId: Snowflake) =>
+ new DiscordAPIError(
+  { code: RESTJSONErrorCodes.UnknownChannel, message: 'Unknown Channel' },
+  RESTJSONErrorCodes.UnknownChannel,
+  404,
+  'GET',
+  `/channels/${channelId}`,
+  {},
+ );
 
 const rolesFetchedAt = new Map<Snowflake, number>();
 
@@ -119,33 +140,48 @@ export default class PermissionHydrator {
   rolesFetchedAt.set(guildId, Date.now());
  }
 
- private async ensureChannel(channelId: Snowflake): Promise<boolean> {
-  if (await this.cache.channels.get(channelId)) return true;
+ async isDeleted(channelId: Snowflake): Promise<boolean> {
+  return !!(await this.cache.cacheDb.get(deletedKey(channelId)));
+ }
 
-  const cachedThread = await this.cache.threads.get(channelId);
-  if (cachedThread) return this.ensureParent(cachedThread.parent_id);
+ async fetchChannel(channelId: Snowflake): Promise<APIChannel> {
+  try {
+   return await this.channels.get(channelId);
+  } catch (error) {
+   if (isUnknownChannel(error)) {
+    await this.cache.cacheDb.set(deletedKey(channelId), '1', 'EX', deletedTtl);
+   }
+   throw error;
+  }
+ }
 
-  const fetched = await this.channels.get(channelId).catch(() => null);
-  if (!fetched) return false;
+ async resolveChannel(channelId: Snowflake): Promise<CachedChannel | CachedThread> {
+  const [deleted, channel, thread] = await Promise.all([
+   this.isDeleted(channelId),
+   this.cache.channels.get(channelId),
+   this.cache.threads.get(channelId),
+  ]);
+  if (deleted) throw unknownChannel(channelId);
 
+  if (channel?.permission_overwrites) return channel;
+  return thread ?? this.storeChannel(await this.fetchChannel(channelId));
+ }
+
+ private async storeChannel(fetched: APIChannel): Promise<CachedChannel | CachedThread> {
   if (threadTypes.includes(fetched.type)) {
-   const thread = fetched as APIThreadChannel;
-   await this.cache.threads.set(thread);
-   return this.ensureParent(thread.parent_id);
+   await this.cache.threads.set(fetched as APIThreadChannel);
+   return fetched as CachedThread;
   }
 
   await this.cache.channels.set(fetched as Parameters<Cache['channels']['set']>[0]);
-  return true;
+  return fetched as CachedChannel;
  }
 
- private async ensureParent(parentId: string | null | undefined): Promise<boolean> {
-  if (!parentId) return false;
-  if (await this.cache.channels.get(parentId)) return true;
+ private async ensureChannel(channelId: Snowflake): Promise<boolean> {
+  const channel = await this.resolveChannel(channelId).catch(() => null);
+  if (!channel) return false;
+  if (!threadTypes.includes(channel.type)) return true;
 
-  const fetched = await this.channels.get(parentId).catch(() => null);
-  if (!fetched) return false;
-
-  await this.cache.channels.set(fetched as Parameters<Cache['channels']['set']>[0]);
-  return true;
+  return !!channel.parent_id && this.ensureChannel(channel.parent_id);
  }
 }

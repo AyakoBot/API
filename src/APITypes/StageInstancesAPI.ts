@@ -5,6 +5,8 @@ import {
  type Snowflake,
 } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 import PermissionHydrator from './PermissionHydrator.js';
 
@@ -30,7 +32,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ManageChannels)) {
    return this.createError(
     { guildId: this.guildId, channelId: body.channel_id },
-    { action: 'create stage instance', detail: origin, debug: 1, message: reason },
+    {
+     action: 'create stage instance',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ManageChannels',
+    },
     { errorMessage: 'Missing ManageChannels permission', error: new Error() },
    );
   }
@@ -38,7 +47,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MuteMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId: body.channel_id },
-    { action: 'create stage instance', detail: origin, debug: 2, message: reason },
+    {
+     action: 'create stage instance',
+     detail: origin,
+     debug: 2,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MuteMembers',
+    },
     { errorMessage: 'Missing MuteMembers permission', error: new Error() },
    );
   }
@@ -46,7 +62,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MoveMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId: body.channel_id },
-    { action: 'create stage instance', detail: origin, debug: 3, message: reason },
+    {
+     action: 'create stage instance',
+     detail: origin,
+     debug: 3,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MoveMembers',
+    },
     { errorMessage: 'Missing MoveMembers permission', error: new Error() },
    );
   }
@@ -54,7 +77,14 @@ export default class StageInstancesAPI extends API {
   if (body.send_start_notification && !API.hasPerm(perms, PermissionFlagsBits.MentionEveryone)) {
    return this.createError(
     { guildId: this.guildId, channelId: body.channel_id },
-    { action: 'create stage instance', detail: origin, debug: 4, message: reason },
+    {
+     action: 'create stage instance',
+     detail: origin,
+     debug: 4,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MentionEveryone',
+    },
     {
      errorMessage: 'Missing MentionEveryone permission for start notification',
      error: new Error(),
@@ -67,7 +97,13 @@ export default class StageInstancesAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: body.channel_id },
-     { action: 'create stage instance', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create stage instance',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -83,7 +119,13 @@ export default class StageInstancesAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId },
-     { action: 'get stage instance', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get stage instance',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -99,7 +141,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ManageChannels)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'edit stage instance', detail: origin, debug: 1, message: reason },
+    {
+     action: 'edit stage instance',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ManageChannels',
+    },
     { errorMessage: 'Missing ManageChannels permission', error: new Error() },
    );
   }
@@ -107,7 +156,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MuteMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'edit stage instance', detail: origin, debug: 2, message: reason },
+    {
+     action: 'edit stage instance',
+     detail: origin,
+     debug: 2,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MuteMembers',
+    },
     { errorMessage: 'Missing MuteMembers permission', error: new Error() },
    );
   }
@@ -115,7 +171,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MoveMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'edit stage instance', detail: origin, debug: 3, message: reason },
+    {
+     action: 'edit stage instance',
+     detail: origin,
+     debug: 3,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MoveMembers',
+    },
     { errorMessage: 'Missing MoveMembers permission', error: new Error() },
    );
   }
@@ -125,7 +188,13 @@ export default class StageInstancesAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId },
-     { action: 'edit stage instance', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit stage instance',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -137,7 +206,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.ManageChannels)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'delete stage instance', detail: origin, debug: 1, message: reason },
+    {
+     action: 'delete stage instance',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'ManageChannels',
+    },
     { errorMessage: 'Missing ManageChannels permission', error: new Error() },
    );
   }
@@ -145,7 +221,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MuteMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'delete stage instance', detail: origin, debug: 2, message: reason },
+    {
+     action: 'delete stage instance',
+     detail: origin,
+     debug: 2,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MuteMembers',
+    },
     { errorMessage: 'Missing MuteMembers permission', error: new Error() },
    );
   }
@@ -153,7 +236,14 @@ export default class StageInstancesAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MoveMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId },
-    { action: 'delete stage instance', detail: origin, debug: 3, message: reason },
+    {
+     action: 'delete stage instance',
+     detail: origin,
+     debug: 3,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MoveMembers',
+    },
     { errorMessage: 'Missing MoveMembers permission', error: new Error() },
    );
   }
@@ -163,7 +253,13 @@ export default class StageInstancesAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId },
-     { action: 'delete stage instance', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete stage instance',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

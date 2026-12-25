@@ -1,6 +1,8 @@
 import type { logger as Logger } from '@ayako/utility';
 import { MonetizationAPI as DiscordMonetizationAPI, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class MonetizationAPI extends API {
@@ -20,7 +22,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get SKUs', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get SKUs',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -38,7 +46,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get SKU subscriptions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get SKU subscriptions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -54,7 +68,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get SKU subscription', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get SKU subscription',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -71,7 +91,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get entitlements', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get entitlements',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -86,7 +112,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get entitlement', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get entitlement',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -101,7 +133,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'create test entitlement', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create test entitlement',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -116,7 +154,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'delete test entitlement', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete test entitlement',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -131,7 +175,13 @@ export default class MonetizationAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'consume entitlement', detail: origin, debug: -1, message: reason },
+     {
+      action: 'consume entitlement',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

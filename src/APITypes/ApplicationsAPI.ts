@@ -7,6 +7,8 @@ import {
  type Snowflake,
 } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class ApplicationsAPI extends API {
@@ -24,7 +26,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get current application', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current application',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -39,7 +47,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'edit current application', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit current application',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -51,7 +65,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get application emojis', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get application emojis',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -63,7 +83,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get application emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get application emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -78,7 +104,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'create application emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create application emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -94,7 +126,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'edit application emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit application emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -106,7 +144,13 @@ export default class ApplicationsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'delete application emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete application emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

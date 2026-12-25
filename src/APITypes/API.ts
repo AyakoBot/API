@@ -5,7 +5,12 @@ import { type logger as Logger, getBotIdFromToken } from '@ayako/utility';
 import { PermissionFlagsBits } from '@discordjs/core';
 import type { REST } from '@discordjs/rest';
 
-import type { Options, RequestHandlerErrorType } from '../types/index.js';
+import type {
+ Options,
+ PermissionName,
+ RequestHandlerErrorKind,
+ RequestHandlerErrorType,
+} from '../types/index.js';
 
 import RequestHandlerError from './RequestHandlerError.js';
 import { restFor } from './restFor.js';
@@ -64,8 +69,18 @@ export default abstract class API extends EventEmitter {
    detail,
    debug,
    message,
+   kind,
+   permission,
    silent,
-  }: { action: string; detail: string; debug: number; message: string; silent?: boolean },
+  }: {
+   action: string;
+   detail: string;
+   debug: number;
+   message: string;
+   kind: RequestHandlerErrorKind;
+   permission?: PermissionName;
+   silent?: boolean;
+  },
   { errorMessage, error }: { errorMessage: string; error: Error },
  ) {
   const err = new RequestHandlerError(options, errorMessage)
@@ -76,7 +91,9 @@ export default abstract class API extends EventEmitter {
    .setDebug(debug)
    .setError(error)
    .setAppId(this.appId)
-   .setSilent(silent ?? false);
+   .setSilent(silent ?? false)
+   .setKind(kind)
+   .setPermission(permission ?? null);
 
   this.handleError(err);
 

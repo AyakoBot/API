@@ -5,6 +5,8 @@ import {
  type Snowflake,
 } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class InteractionsAPI extends API {
@@ -28,7 +30,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'reply to interaction', detail: origin, debug: -1, message: reason },
+     {
+      action: 'reply to interaction',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -45,7 +53,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'defer interaction', detail: origin, debug: -1, message: reason },
+     {
+      action: 'defer interaction',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -62,7 +76,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'defer message update', detail: origin, debug: -1, message: reason },
+     {
+      action: 'defer message update',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -79,7 +99,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'update message', detail: origin, debug: -1, message: reason },
+     {
+      action: 'update message',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -96,7 +122,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'create autocomplete response', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create autocomplete response',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -113,7 +145,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'create modal', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create modal',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -130,7 +168,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId },
-     { action: 'launch activity', detail: origin, debug: -1, message: reason },
+     {
+      action: 'launch activity',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -146,7 +190,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId: interactionToken },
-     { action: 'follow up interaction', detail: origin, debug: -1, message: reason },
+     {
+      action: 'follow up interaction',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -163,7 +213,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId: interactionToken },
-     { action: 'edit interaction reply', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit interaction reply',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -178,7 +234,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId: interactionToken },
-     { action: 'get original interaction reply', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get original interaction reply',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -194,7 +256,13 @@ export default class InteractionsAPI extends API {
    .catch((err) =>
     this.createError(
      { interactionId: interactionToken },
-     { action: 'delete interaction reply', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete interaction reply',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

@@ -1,3 +1,5 @@
+import type { PermissionFlagsBits } from 'discord-api-types/v10';
+
 export type EmojiResolvable = `a:${string}:${string}` | `${string}|${string}` | string;
 
 export enum RequestHandlerErrorType {
@@ -68,3 +70,15 @@ export type ErrorDetail = {
  errorMessage: string;
  error: Error;
 };
+
+export enum RequestHandlerErrorKind {
+ MissingPermission = 'missing-permission',
+ Hierarchy = 'hierarchy',
+ CacheMiss = 'cache-miss',
+ ChannelDeleted = 'channel-deleted',
+ InvalidPayload = 'invalid-payload',
+ Refused = 'refused',
+ RequestFailed = 'request-failed',
+}
+
+export type PermissionName = keyof typeof PermissionFlagsBits;

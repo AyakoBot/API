@@ -23,7 +23,7 @@ import {
 
 import type { RAuditLog } from '../../../Utility/dist/CacheClasses/auditlog.js';
 import type { REventUser } from '../../../Utility/dist/CacheClasses/eventUser.js';
-import type { RequestHandlerErrorType } from '../types/index.js';
+import { RequestHandlerErrorKind, type RequestHandlerErrorType } from '../types/index.js';
 
 import API from './API.js';
 import GuildPermissionsUtility from './GuildPermissionsUtility.js';
@@ -54,7 +54,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -66,7 +72,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild preview', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild preview',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -81,7 +93,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -91,7 +110,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -137,7 +162,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild channels', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild channels',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -152,7 +183,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create guild channel', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create guild channel',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -163,7 +201,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create guild channel', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild channel',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -178,7 +222,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'set channel positions', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'set channel positions',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -188,7 +239,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'set channel positions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'set channel positions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -221,7 +278,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get active threads', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get active threads',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -244,7 +307,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild members', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild members',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -264,7 +333,14 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild member', detail: origin, debug: -1, message: reason, silent },
+     {
+      action: 'get guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+      silent,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -287,7 +363,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'search for guild members', detail: origin, debug: -1, message: reason },
+     {
+      action: 'search for guild members',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -303,7 +385,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'add guild member', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'add guild member',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -313,7 +402,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'add guild member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'add guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -329,7 +424,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild member', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild member',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -339,7 +441,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -354,7 +462,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'remove guild member', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'remove guild member',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -364,7 +479,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'remove guild member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'remove guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -383,7 +504,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild roles', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild roles',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -396,7 +523,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get role member counts', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get role member counts',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -416,7 +549,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild role', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild role',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -431,7 +570,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create guild role', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create guild role',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -441,7 +587,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create guild role', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild role',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -456,7 +608,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'set role positions', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'set role positions',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -466,7 +625,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'set role positions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'set role positions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -482,7 +647,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild role', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild role',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -492,7 +664,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild role', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild role',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -507,7 +685,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete guild role', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete guild role',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -517,7 +702,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete guild role', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild role',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -533,7 +724,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'add role to member', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'add role to member',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -543,7 +741,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'add role to member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'add role to member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -559,7 +763,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'remove role from member', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'remove role from member',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -569,7 +780,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'remove role from member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'remove role from member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -584,7 +801,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get member ban', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get member ban',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -598,7 +822,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get member ban', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get member ban',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -613,7 +843,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get member bans', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get member bans',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -630,7 +867,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get member bans', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get member bans',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -646,7 +889,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'ban user', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'ban user',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -656,7 +906,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'ban user', detail: origin, debug: -1, message: reason },
+     {
+      action: 'ban user',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -671,7 +927,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'unban user', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'unban user',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -681,7 +944,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'unban user', detail: origin, debug: -1, message: reason },
+     {
+      action: 'unban user',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -696,7 +965,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'bulk ban users', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'bulk ban users',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -706,7 +982,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'bulk ban users', detail: origin, debug: -1, message: reason },
+     {
+      action: 'bulk ban users',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -721,7 +1003,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get prune count', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get prune count',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -731,7 +1020,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get prune count', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get prune count',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -746,7 +1041,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'begin prune', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'begin prune',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -756,7 +1058,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'begin prune', detail: origin, debug: -1, message: reason },
+     {
+      action: 'begin prune',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -768,7 +1076,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get voice regions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get voice regions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -779,7 +1093,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get guild invites', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get guild invites',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -796,7 +1117,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild invites', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild invites',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -807,7 +1134,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get guild integrations', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get guild integrations',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -824,7 +1158,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild integrations', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild integrations',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -839,7 +1179,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete guild integration', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete guild integration',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -849,7 +1196,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete guild integration', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild integration',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -863,7 +1216,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get widget settings', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get widget settings',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -873,7 +1233,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get widget settings', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get widget settings',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -888,7 +1254,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit widget settings', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit widget settings',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -898,7 +1271,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit widget settings', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit widget settings',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -910,7 +1289,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild widget', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild widget',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -921,7 +1306,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get vanity URL', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get vanity URL',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -931,7 +1323,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get vanity URL', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get vanity URL',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -947,7 +1345,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get widget image', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get widget image',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -963,7 +1367,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get welcome screen', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get welcome screen',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -978,7 +1388,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit welcome screen', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit welcome screen',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -988,7 +1405,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit welcome screen', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit welcome screen',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1007,7 +1430,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild emojis', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild emojis',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1027,7 +1456,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1042,7 +1477,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create guild emoji', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create guild emoji',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1052,7 +1494,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create guild emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1068,7 +1516,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild emoji', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild emoji',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1078,7 +1533,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1093,7 +1554,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete guild emoji', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete guild emoji',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1103,7 +1571,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete guild emoji', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild emoji',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1126,7 +1600,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get scheduled events', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get scheduled events',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1147,7 +1627,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get scheduled event', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get scheduled event',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1162,7 +1648,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create scheduled event', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create scheduled event',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1172,7 +1665,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create scheduled event', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create scheduled event',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1188,7 +1687,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit scheduled event', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit scheduled event',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1198,7 +1704,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit scheduled event', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit scheduled event',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1213,7 +1725,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete scheduled event', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete scheduled event',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1223,7 +1742,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete scheduled event', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete scheduled event',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1247,7 +1772,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get scheduled event users', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get scheduled event users',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1259,7 +1790,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: templateCode },
-     { action: 'get guild template', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild template',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1270,7 +1807,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get guild templates', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get guild templates',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1280,7 +1824,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild templates', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild templates',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1295,7 +1845,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create guild template', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create guild template',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1305,7 +1862,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create guild template', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild template',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1320,7 +1883,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'sync guild template', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'sync guild template',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1330,7 +1900,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'sync guild template', detail: origin, debug: -1, message: reason },
+     {
+      action: 'sync guild template',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1346,7 +1922,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild template', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild template',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1356,7 +1939,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild template', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild template',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1371,7 +1960,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete guild template', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete guild template',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1381,7 +1977,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete guild template', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild template',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1400,7 +2002,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild stickers', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild stickers',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1420,7 +2028,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild sticker', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild sticker',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1435,7 +2049,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create guild sticker', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create guild sticker',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1445,7 +2066,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create guild sticker', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild sticker',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1461,7 +2088,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild sticker', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild sticker',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1471,7 +2105,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild sticker', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild sticker',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1486,7 +2126,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete guild sticker', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete guild sticker',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1496,7 +2143,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete guild sticker', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild sticker',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1523,7 +2176,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get audit logs', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get audit logs',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1582,7 +2242,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get audit logs', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get audit logs',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1596,7 +2262,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get auto moderation rules', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get auto moderation rules',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1613,7 +2286,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get auto moderation rules', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get auto moderation rules',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1628,7 +2307,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get auto moderation rule', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get auto moderation rule',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1638,7 +2324,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get auto moderation rule', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get auto moderation rule',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1658,6 +2350,8 @@ export default class GuildsAPI extends API {
      detail: origin,
      debug: can.debug,
      message: reason,
+     kind: can.kind,
+     permission: can.permission,
     },
     { errorMessage: can.message, error: new Error() },
    );
@@ -1668,7 +2362,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create auto moderation rule', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create auto moderation rule',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1684,7 +2384,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit auto moderation rule', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit auto moderation rule',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1694,7 +2401,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit auto moderation rule', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit auto moderation rule',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1714,6 +2427,8 @@ export default class GuildsAPI extends API {
      detail: origin,
      debug: can.debug,
      message: reason,
+     kind: can.kind,
+     permission: can.permission,
     },
     { errorMessage: can.message, error: new Error() },
    );
@@ -1724,7 +2439,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete auto moderation rule', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete auto moderation rule',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1735,7 +2456,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'get guild webhooks', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'get guild webhooks',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1752,7 +2480,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild webhooks', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild webhooks',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1768,7 +2502,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get guild onboarding', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild onboarding',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1783,7 +2523,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit guild onboarding', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit guild onboarding',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1793,7 +2540,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit guild onboarding', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild onboarding',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1812,7 +2565,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get soundboard sounds', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get soundboard sounds',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1832,7 +2591,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'get soundboard sound', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get soundboard sound',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1847,7 +2612,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'create soundboard sound', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'create soundboard sound',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1857,7 +2629,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'create soundboard sound', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create soundboard sound',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1873,7 +2651,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit soundboard sound', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit soundboard sound',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1883,7 +2668,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit soundboard sound', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit soundboard sound',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1898,7 +2689,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'delete soundboard sound', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'delete soundboard sound',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1908,7 +2706,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'delete soundboard sound', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete soundboard sound',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -1923,7 +2727,14 @@ export default class GuildsAPI extends API {
   if (!can.response) {
    return this.createError(
     { guildId },
-    { action: 'edit incident actions', detail: origin, debug: can.debug, message: reason },
+    {
+     action: 'edit incident actions',
+     detail: origin,
+     debug: can.debug,
+     message: reason,
+     kind: can.kind,
+     permission: can.permission,
+    },
     { errorMessage: can.message, error: new Error() },
    );
   }
@@ -1933,7 +2744,13 @@ export default class GuildsAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId },
-     { action: 'edit incident actions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit incident actions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

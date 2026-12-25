@@ -1,6 +1,8 @@
 import type { logger as Logger } from '@ayako/utility';
 import { SoundboardSoundsAPI as DiscordSoundboardSoundsAPI } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class SoundboardSoundsAPI extends API {
@@ -18,7 +20,13 @@ export default class SoundboardSoundsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get soundboard default sounds', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get soundboard default sounds',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

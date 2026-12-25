@@ -1,6 +1,8 @@
 import { type Cache, type logger as Logger, type MakeRequired } from '@ayako/utility';
 import { VoiceAPI as DiscordVoiceAPI, PermissionFlagsBits, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 import PermissionHydrator from './PermissionHydrator.js';
 
@@ -23,7 +25,13 @@ export default class VoiceAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get voice regions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get voice regions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -39,7 +47,13 @@ export default class VoiceAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId },
-     { action: 'get user voice state', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get user voice state',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -55,7 +69,13 @@ export default class VoiceAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId },
-     { action: 'get current user voice state', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current user voice state',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -71,7 +91,14 @@ export default class VoiceAPI extends API {
   if (!API.hasPerm(perms, PermissionFlagsBits.MuteMembers)) {
    return this.createError(
     { guildId: this.guildId, channelId: body.channel_id },
-    { action: 'edit user voice state', detail: origin, debug: 1, message: reason },
+    {
+     action: 'edit user voice state',
+     detail: origin,
+     debug: 1,
+     message: reason,
+     kind: RequestHandlerErrorKind.MissingPermission,
+     permission: 'MuteMembers',
+    },
     { errorMessage: 'Missing MuteMembers permission', error: new Error() },
    );
   }
@@ -81,7 +108,13 @@ export default class VoiceAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId, channelId: body.channel_id },
-     { action: 'edit user voice state', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit user voice state',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -97,7 +130,14 @@ export default class VoiceAPI extends API {
    if (!API.hasPerm(perms, PermissionFlagsBits.RequestToSpeak)) {
     return this.createError(
      { guildId: this.guildId, channelId: body.channel_id },
-     { action: 'edit current user voice state', detail: origin, debug: 1, message: reason },
+     {
+      action: 'edit current user voice state',
+      detail: origin,
+      debug: 1,
+      message: reason,
+      kind: RequestHandlerErrorKind.MissingPermission,
+      permission: 'RequestToSpeak',
+     },
      { errorMessage: 'Missing RequestToSpeak permission', error: new Error() },
     );
    }
@@ -108,7 +148,13 @@ export default class VoiceAPI extends API {
    .catch((err) =>
     this.createError(
      { guildId: this.guildId },
-     { action: 'edit current user voice state', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit current user voice state',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

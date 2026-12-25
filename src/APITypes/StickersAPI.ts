@@ -1,6 +1,8 @@
 import type { logger as Logger } from '@ayako/utility';
 import { StickersAPI as DiscordStickersAPI, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class StickersAPI extends API {
@@ -18,7 +20,13 @@ export default class StickersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get sticker pack', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get sticker pack',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -30,7 +38,13 @@ export default class StickersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get stickers', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get stickers',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -42,7 +56,13 @@ export default class StickersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get sticker', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get sticker',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

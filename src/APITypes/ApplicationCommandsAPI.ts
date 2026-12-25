@@ -13,6 +13,8 @@ import {
  type Snowflake,
 } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class ApplicationCommandsAPI extends API {
@@ -33,7 +35,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get global commands', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get global commands',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -48,7 +56,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'create global command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create global command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -60,7 +74,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get global command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get global command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -76,7 +96,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'edit global command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit global command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -88,7 +114,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'delete global command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete global command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -103,7 +135,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'bulk overwrite global commands', detail: origin, debug: -1, message: reason },
+     {
+      action: 'bulk overwrite global commands',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -119,7 +157,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'get guild commands', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild commands',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -135,7 +179,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'create guild command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create guild command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -151,7 +201,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'get guild command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -168,7 +224,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'edit guild command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -184,7 +246,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'delete guild command', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete guild command',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -200,7 +268,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'bulk overwrite guild commands', detail: origin, debug: -1, message: reason },
+     {
+      action: 'bulk overwrite guild commands',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -216,7 +290,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'get guild command permissions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild command permissions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -231,7 +311,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'get guild commands permissions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get guild commands permissions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -249,7 +335,13 @@ export default class ApplicationCommandsAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'edit guild command permissions', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit guild command permissions',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

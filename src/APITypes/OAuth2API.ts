@@ -1,6 +1,8 @@
 import type { logger as Logger } from '@ayako/utility';
 import { OAuth2API as DiscordOAuth2API } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class OAuth2API extends API {
@@ -25,7 +27,13 @@ export default class OAuth2API extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'exchange OAuth2 token', detail: origin, debug: -1, message: reason },
+     {
+      action: 'exchange OAuth2 token',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -40,7 +48,13 @@ export default class OAuth2API extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'refresh OAuth2 token', detail: origin, debug: -1, message: reason },
+     {
+      action: 'refresh OAuth2 token',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -55,7 +69,13 @@ export default class OAuth2API extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get OAuth2 token', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get OAuth2 token',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -67,7 +87,13 @@ export default class OAuth2API extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get current bot application info', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current bot application info',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -82,6 +108,7 @@ export default class OAuth2API extends API {
      detail: origin,
      debug: -1,
      message: reason,
+     kind: RequestHandlerErrorKind.RequestFailed,
     },
     { errorMessage: err.message, error: err },
    ),
@@ -98,7 +125,13 @@ export default class OAuth2API extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'revoke OAuth2 token', detail: origin, debug: -1, message: reason },
+     {
+      action: 'revoke OAuth2 token',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

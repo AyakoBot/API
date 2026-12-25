@@ -1,6 +1,8 @@
 import type { logger as Logger } from '@ayako/utility';
 import { WebhooksAPI as DiscordWebhooksAPI, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class WebhooksAPI extends API {
@@ -22,7 +24,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'get webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -39,7 +47,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'edit webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -55,7 +69,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'delete webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -72,7 +92,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'execute webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'execute webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -89,7 +115,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'execute webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'execute webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -107,7 +139,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'execute slack webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'execute slack webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -125,7 +163,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'execute github webhook', detail: origin, debug: -1, message: reason },
+     {
+      action: 'execute github webhook',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -143,7 +187,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'get webhook message', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get webhook message',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -161,7 +211,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'edit webhook message', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit webhook message',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -179,7 +235,13 @@ export default class WebhooksAPI extends API {
    .catch((err) =>
     this.createError(
      { webhookId: id },
-     { action: 'delete webhook message', detail: origin, debug: -1, message: reason },
+     {
+      action: 'delete webhook message',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

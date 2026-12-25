@@ -30,6 +30,7 @@ const fakeCache = () => {
  const roles = new Map<string, unknown[]>();
 
  return {
+  cacheDb: { get: async () => null, set: async () => 'OK' },
   channels: {
    get: async (id: string) => channels.get(id) ?? null,
    set: async (c: { id: string }) => channels.set(c.id, c),
@@ -120,6 +121,20 @@ test('warm cache: computes without fetching', async () => {
  const h = hydratorWith(cache, {});
 
  assert.strictEqual(await h.channelPerms('G', 'B', 'C'), basePerms);
+});
+
+test('a cached channel without its overwrites is fetched again', async () => {
+ const cache = fakeCache();
+ const { permission_overwrites: _overwrites, ...incomplete } = channelPayload;
+ await cache.channels.set(incomplete);
+ const h = hydratorWith(cache, {
+  guild: guildPayload,
+  member: memberPayload,
+  channels: { C: channelPayload },
+ });
+
+ await h.channelPerms('G', 'B', 'C');
+ assert.deepEqual(await cache.channels.get('C'), channelPayload);
 });
 
 test('uncached thread: caches thread and parent, computes via parent', async () => {

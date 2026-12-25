@@ -1,6 +1,8 @@
 import type { Cache, logger as Logger } from '@ayako/utility';
 import { UsersAPI as DiscordUsersAPI, type Snowflake } from '@discordjs/core';
 
+import { RequestHandlerErrorKind } from '../types/index.js';
+
 import API from './API.js';
 
 export default class UsersAPI extends API {
@@ -24,7 +26,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get user', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get user',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -40,7 +48,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get current user', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current user',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -55,7 +69,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get current user guilds', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current user guilds',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -67,7 +87,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'leave guild', detail: origin, debug: -1, message: reason },
+     {
+      action: 'leave guild',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -82,7 +108,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'edit current user', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit current user',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -98,7 +130,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'get current user guild member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get current user guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -114,7 +152,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId },
-     { action: 'edit current guild member', detail: origin, debug: -1, message: reason },
+     {
+      action: 'edit current guild member',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -126,7 +170,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'create DM', detail: origin, debug: -1, message: reason },
+     {
+      action: 'create DM',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -138,7 +188,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get user connections', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get user connections',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -150,7 +206,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'get application role connection', detail: origin, debug: -1, message: reason },
+     {
+      action: 'get application role connection',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );
@@ -165,7 +227,13 @@ export default class UsersAPI extends API {
    .catch((err) =>
     this.createError(
      { applicationId: this.appId, guildId: undefined },
-     { action: 'update application role connection', detail: origin, debug: -1, message: reason },
+     {
+      action: 'update application role connection',
+      detail: origin,
+      debug: -1,
+      message: reason,
+      kind: RequestHandlerErrorKind.RequestFailed,
+     },
      { errorMessage: err.message, error: err },
     ),
    );

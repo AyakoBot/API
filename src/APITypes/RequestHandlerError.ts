@@ -1,4 +1,9 @@
-import type { Options, RequestHandlerErrorType } from '../types/index.js';
+import {
+ type Options,
+ type PermissionName,
+ RequestHandlerErrorKind,
+ type RequestHandlerErrorType,
+} from '../types/index.js';
 
 export default class RequestHandlerError<T extends RequestHandlerErrorType> {
  options: Options<T>;
@@ -18,6 +23,9 @@ export default class RequestHandlerError<T extends RequestHandlerErrorType> {
  debug: -1 | number | null = null;
 
  silent: boolean = false;
+
+ kind: RequestHandlerErrorKind = RequestHandlerErrorKind.RequestFailed;
+ permission: PermissionName | null = null;
 
  constructor(options: Options<T>, message: string) {
   this.options = options;
@@ -68,6 +76,16 @@ export default class RequestHandlerError<T extends RequestHandlerErrorType> {
 
  setSilent(silent: boolean) {
   this.silent = silent;
+  return this;
+ }
+
+ setKind(kind: RequestHandlerErrorKind) {
+  this.kind = kind;
+  return this;
+ }
+
+ setPermission(permission: PermissionName | null) {
+  this.permission = permission;
   return this;
  }
 }
