@@ -50,13 +50,16 @@ export default class PermissionUtility {
    };
   }
 
-  if (!API.hasPerm(perms, PermissionFlagsBits.SendMessages)) {
+  const thread = await this.cache.threads.get(channelId);
+  const sending: PermissionName = thread ? 'SendMessagesInThreads' : 'SendMessages';
+
+  if (!API.hasPerm(perms, PermissionFlagsBits[sending])) {
    return {
     response: false,
     debug: 2,
-    message: 'Missing SendMessages permission',
+    message: `Missing ${sending} permission`,
     kind: RequestHandlerErrorKind.MissingPermission,
-    permission: 'SendMessages',
+    permission: sending,
    };
   }
 
@@ -181,25 +184,6 @@ export default class PermissionUtility {
   return { response: true, debug: 3 };
  }
 
- async canReactWithExternalEmojis(
-  guildId: string,
-  channelId: string,
- ): Promise<Disallowed | Allowed> {
-  const perms = await this.hydrator.channelPerms(guildId, this.botId, channelId);
-
-  if (!API.hasPerm(perms, PermissionFlagsBits.UseExternalEmojis)) {
-   return {
-    response: false,
-    debug: 1,
-    message: 'Missing UseExternalEmojis permission',
-    kind: RequestHandlerErrorKind.MissingPermission,
-    permission: 'UseExternalEmojis',
-   };
-  }
-
-  return { response: true, debug: 2 };
- }
-
  async canDeleteChannel(guildId: string, channelId: string): Promise<Disallowed | Allowed> {
   const thread = await this.cache.threads.get(channelId);
   return this.canManage(guildId, channelId, thread ? 'ManageThreads' : 'ManageChannels');
@@ -292,7 +276,10 @@ export default class PermissionUtility {
 
   if (!emoji.includes(':')) return { response: true, debug: 4 };
 
-  if (!API.hasPerm(perms, PermissionFlagsBits.UseExternalEmojis)) {
+  if (
+   !API.hasPerm(perms, PermissionFlagsBits.UseExternalEmojis) &&
+   (await this.isForeignEmoji(guildId, emoji))
+  ) {
    return {
     response: false,
     debug: 5,
@@ -303,6 +290,11 @@ export default class PermissionUtility {
   }
 
   return { response: true, debug: 6 };
+ }
+
+ private async isForeignEmoji(guildId: string, emoji: EmojiResolvable): Promise<boolean> {
+  const known = await this.cache.emojis.get(emoji.slice(emoji.lastIndexOf(':') + 1));
+  return !!known && known.guild_id !== guildId;
  }
 
  async canEdit(guildId: string, channelId: string): Promise<Disallowed | Allowed> {

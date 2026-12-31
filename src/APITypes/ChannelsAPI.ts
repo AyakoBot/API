@@ -804,8 +804,8 @@ export default class ChannelsAPI extends API {
    );
   }
 
-  const canExternal = await this.util.canReactWithExternalEmojis(guildId, channelId);
-  const usedEmoji = canExternal.response ? emoji.main : emoji.alt;
+  const canMain = await this.util.canAddMessageReaction(guildId, channelId, emoji.main);
+  const usedEmoji = canMain.response ? emoji.main : emoji.alt;
 
   return this.base
    .addMessageReaction(channelId, messageId, usedEmoji)

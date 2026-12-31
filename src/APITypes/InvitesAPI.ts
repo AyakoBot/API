@@ -53,7 +53,10 @@ export default class InvitesAPI extends API {
   if (channelId) {
    const perms = await this.hydrator.channelPerms(this.guildId, this.appId, channelId);
 
-   if (!API.hasPerm(perms, PermissionFlagsBits.ManageChannels)) {
+   if (
+    !API.hasPerm(perms, PermissionFlagsBits.ManageChannels) &&
+    !API.hasPerm(perms, PermissionFlagsBits.ManageGuild)
+   ) {
     return this.createError(
      { inviteCode: code },
      {

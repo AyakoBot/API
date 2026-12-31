@@ -57,3 +57,41 @@ test('removing its own reaction needs no Manage Messages', async () => {
  assert.equal(missing(await allowed.canDeleteMessageReaction('G', 'C')), null);
  assert.equal(missing(await refused.canDeleteMessageReaction('G', 'C')), 'ReadMessageHistory');
 });
+
+test('writing in a thread needs Send Messages in Threads, in a channel Send Messages', async () => {
+ const inThreads = ['ViewChannel', 'SendMessagesInThreads'] as PermissionName[];
+ const inChannels = ['ViewChannel', 'SendMessages'] as PermissionName[];
+ const body = { content: 'hi' };
+
+ assert.equal(missing(await setup(inThreads, foreign).canCreateMessage('G', 'T', body)), null);
+ assert.equal(
+  missing(await setup(inChannels, foreign).canCreateMessage('G', 'T', body)),
+  'SendMessagesInThreads',
+ );
+ assert.equal(missing(await setup(inChannels, null).canCreateMessage('G', 'C', body)), null);
+ assert.equal(
+  missing(await setup(inThreads, null).canCreateMessage('G', 'C', body)),
+  'SendMessages',
+ );
+});
+test('only an emoji of another server needs Use External Emojis to react', async () => {
+ const reacting = ['ViewChannel', 'ReadMessageHistory', 'AddReactions'] as PermissionName[];
+ const emojis = new Map([
+  ['1', { guild_id: 'G' }],
+  ['2', { guild_id: 'elsewhere' }],
+ ]);
+ const check = async (permissions: PermissionName[], emoji: string) => {
+  const util = setup(permissions, null);
+  util.cache = { emojis: { get: async (id: string) => emojis.get(id) ?? null } } as never;
+  return missing(await util.canAddMessageReaction('G', 'C', emoji));
+ };
+
+ for (const emoji of ['✅', 'own:1', 'a:own:1', 'ofTheApp:3']) {
+  assert.equal(await check(reacting, emoji), null);
+ }
+ for (const emoji of ['foreign:2', 'a:foreign:2']) {
+  assert.equal(await check(reacting, emoji), 'UseExternalEmojis');
+  assert.equal(await check([...reacting, 'UseExternalEmojis'], emoji), null);
+ }
+ assert.equal(await check(['ViewChannel', 'ReadMessageHistory'], 'own:1'), 'AddReactions');
+});

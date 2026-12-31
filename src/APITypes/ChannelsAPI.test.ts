@@ -159,3 +159,21 @@ test('only the latest thousand of our own deletions are kept', () => {
  assert.equal(deletedByUs('late1'), true);
  assert.equal(deletedByUs('late1000'), true);
 });
+
+test('a reaction falls back to the alternative only when the main emoji is refused', async () => {
+ const { api } = setup(async () => payload);
+ const used: string[] = [];
+ api.util.canAddMessageReaction = async (_, __, emoji) =>
+  emoji === 'foreign:2'
+   ? { response: false, debug: 5, message: 'no', kind: RequestHandlerErrorKind.MissingPermission }
+   : { response: true, debug: 6 };
+ api.base.addMessageReaction = async (_, __, emoji) => {
+  used.push(emoji);
+ };
+ const react = (main: string) =>
+  api.addMessageReaction(guildId, channelId, 'm', { main, alt: '✅' }, debug);
+
+ await react('own:1');
+ await react('foreign:2');
+ assert.deepEqual(used, ['own:1', '✅']);
+});
